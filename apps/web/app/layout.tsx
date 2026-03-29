@@ -1,7 +1,8 @@
-import { Geist, Geist_Mono, Noto_Sans } from "next/font/google"
+import { Geist_Mono, Noto_Sans } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { SmoothCursor } from "@workspace/ui/components/smooth-cursor"
 import { cn } from "@workspace/ui/lib/utils";
 
 const notoSans = Noto_Sans({subsets:['latin'],variable:'--font-sans'})
@@ -23,7 +24,10 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", notoSans.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <SmoothCursor />
+        </ThemeProvider>
       </body>
     </html>
   )
